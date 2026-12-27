@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptocurrencies | CryptoPulse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="cp-navbar-root"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Cryptocurrency Prices by Market Cap</h1>
+        <p class="text-secondary small mb-0">Filter, sort, and track live cryptocurrency market data</p>
+      </div>
+      <div id="cp-markets-freshness"></div>
+    </div>
+
+    <!-- Filters Bar -->
+    <section class="cp-card p-3 mb-4">
+      <form id="cp-markets-filter-form" class="row g-2 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label small text-secondary mb-1">Filter by Name / Symbol</label>
+          <input type="text" id="filter-search" class="form-control form-control-sm" placeholder="e.g. Bitcoin or SOL" />
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label small text-secondary mb-1">Min Price (USD)</label>
+          <input type="number" step="any" min="0" id="filter-min-price" class="form-control form-control-sm" placeholder="0" />
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label small text-secondary mb-1">Max Price (USD)</label>
+          <input type="number" step="any" min="0" id="filter-max-price" class="form-control form-control-sm" placeholder="Any" />
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label small text-secondary mb-1">Min Market Cap</label>
+          <select id="filter-min-mcap" class="form-select form-select-sm">
+            <option value="">Any</option>
+            <option value="10000000000">$10B+</option>
+            <option value="1000000000">$1B+</option>
+            <option value="100000000">$100M+</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-1">
+          <label class="form-label small text-secondary mb-1">Trend</label>
+          <select id="filter-trend" class="form-select form-select-sm">
+            <option value="">All</option>
+            <option value="gainers">Gainers</option>
+            <option value="losers">Losers</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-1">
+          <label class="form-label small text-secondary mb-1">Rows</label>
+          <select id="filter-per-page" class="form-select form-select-sm">
+            <option value="25">25</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-1 d-flex gap-1">
+          <button type="submit" class="btn btn-primary btn-sm w-100">Apply</button>
+          <button type="button" id="filter-reset" class="btn btn-outline-secondary btn-sm" title="Reset"><i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Market Table -->
+    <section class="cp-card overflow-hidden">
+      <div class="table-responsive">
+        <table class="table cp-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="cp-sortable" data-sort="rank"># <i class="fa-solid fa-sort ms-1"></i></th>
+              <th>Coin</th>
+              <th class="text-end cp-sortable" data-sort="price">Price <i class="fa-solid fa-sort ms-1"></i></th>
+              <th class="text-end">1h %</th>
+              <th class="text-end cp-sortable" data-sort="change_24h">24h % <i class="fa-solid fa-sort ms-1"></i></th>
+              <th class="text-end">7d %</th>
+              <th class="text-end cp-sortable" data-sort="market_cap">Market Cap <i class="fa-solid fa-sort ms-1"></i></th>
+              <th class="text-end cp-sortable" data-sort="volume">24h Volume <i class="fa-solid fa-sort ms-1"></i></th>
+              <th class="text-end">Circulating Supply</th>
+              <th class="text-end">7d Chart</th>
+            </tr>
+          </thead>
+          <tbody id="cp-markets-tbody">
+            <tr><td colspan="11" class="p-4"><div class="cp-skeleton" style="height:320px"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center p-3 border-top" style="border-color: var(--border-color) !important;">
+        <div class="small text-secondary" id="cp-pagination-info">Page 1</div>
+        <div class="btn-group btn-group-sm">
+          <button id="cp-prev-page" class="btn btn-outline-secondary" disabled><i class="fa-solid fa-chevron-left me-1"></i>Previous</button>
+          <button id="cp-next-page" class="btn btn-outline-secondary">Next<i class="fa-solid fa-chevron-right ms-1"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../assets/js/markets.js"></script>
+</body>
+</html>
